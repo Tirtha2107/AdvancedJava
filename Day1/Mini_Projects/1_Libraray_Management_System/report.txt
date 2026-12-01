@@ -1,0 +1,14 @@
+LIBRARY ISSUED BOOKS REPORT
+---------------------------
+Member: Khush Patil
+Book: Wings of Fire
+Author: A.P.J. Abdul Kalam
+---------------------------
+Member: Siddhi Jha
+Book: The Psychology of Money
+Author: Morgan Housel
+---------------------------
+Member: Priti
+Book: The Silent Patient
+Author: Alex Michaelides
+---------------------------

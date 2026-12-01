@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Online Book Store</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px #cccccc;
+            text-align: center;
+        }
+
+        input[type=text],
+        input[type=password] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #263238;
+            color: white;
+            padding: 12px;
+            width: 95%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #455a64;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>Online Book Store</h1>
+
+    <h3>Login to Continue</h3>
+
+    <p id="error" class="error"></p>
+
+    <form action="login" method="post">
+
+        <input type="text"
+               id="username"
+               name="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <p>
+            <input type="checkbox" name="remember" id="remember">
+            Remember my username
+        </p>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Demo Username: student</p>
+    <p>Demo Password: java123</p>
+
+</div>
+
+<script>
+
+    // Read saved username from cookie
+    let cookies = document.cookie.split(";");
+
+    for (let cookie of cookies) {
+
+        let parts = cookie.trim().split("=");
+
+        if (parts[0] === "savedUser") {
+
+            document.getElementById("username").value =
+                decodeURIComponent(parts.slice(1).join("="));
+
+            document.getElementById("remember").checked = true;
+        }
+    }
+
+    // Show error message for invalid login
+    let params = new URLSearchParams(window.location.search);
+
+    if (params.get("error") === "1") {
+
+        document.getElementById("error").innerText =
+            "Invalid username or password!";
+    }
+
+</script>
+
+</body>
+</html>
