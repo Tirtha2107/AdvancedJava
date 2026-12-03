@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf4f7;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #cbd9df;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .add {
+            background: #078b91;
+            color: white;
+            width: 100%;
+        }
+
+        .add:hover {
+            background: #056d75;
+        }
+
+        .toggle {
+            background: #d8eeee;
+            color: #087f8c;
+        }
+
+        .delete {
+            background: #e74c3c;
+            color: white;
+            margin-left: 10px;
+            float: right;
+            margin-top: 0;
+        }
+
+        li {
+            background: #eef7f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 7px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 25px 0;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    <form id="studentForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name"
+               placeholder="Enter full name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter email address" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+               placeholder="Enter 10-digit phone number"
+               maxlength="10" required>
+
+        <label>Gender</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+
+        <label>Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>BSc Computer Science</option>
+            <option>BCA</option>
+            <option>BCom</option>
+            <option>BA</option>
+            <option>BSc IT</option>
+            <option>Other</option>
+        </select>
+
+        <label>Address</label>
+        <textarea id="address" rows="3"
+                  placeholder="Enter your address"
+                  required></textarea>
+
+        <button type="submit" class="add">
+            Register Student
+        </button>
+
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <hr>
+
+    <h2>Registered Students</h2>
+
+    <button id="toggle" class="toggle">
+        Hide / Show Students
+    </button>
+
+    <ul id="studentList"></ul>
+
+</div>
+
+<script>
+
+$(document).ready(function() {
+
+    // Student Registration
+    $("#studentForm").submit(function(e) {
+
+        e.preventDefault();
+
+        let name = $("#name").val().trim();
+        let email = $("#email").val().trim();
+        let phone = $("#phone").val().trim();
+        let gender = $("#gender").val();
+        let dob = $("#dob").val();
+        let course = $("#course").val();
+        let address = $("#address").val().trim();
+
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let phonePattern = /^[0-9]{10}$/;
+
+        // Form Validation
+        if (!/^[a-zA-Z ]+$/.test(name)) {
+            showMessage("Please enter a valid name!", "red");
+            return;
+        }
+
+        if (!emailPattern.test(email)) {
+            showMessage("Please enter a valid email!", "red");
+            return;
+        }
+
+        if (!phonePattern.test(phone)) {
+            showMessage("Enter a valid 10-digit phone number!", "red");
+            return;
+        }
+
+        if (!gender || !dob || !course || !address) {
+            showMessage("Please fill all the details!", "red");
+            return;
+        }
+
+        if (new Date(dob) > new Date()) {
+            showMessage("Date of birth cannot be in the future!", "red");
+            return;
+        }
+
+        // Create Student Record
+        let item = $("<li>");
+
+        let details = $("<span>");
+
+        details.append(
+            $("<strong>").text("Name: " + name),
+            $("<br>"),
+            $("<strong>").text("Email: " + email),
+            $("<br>"),
+            $("<strong>").text("Phone: " + phone),
+            $("<br>"),
+            $("<strong>").text("Gender: " + gender),
+            $("<br>"),
+            $("<strong>").text("Date of Birth: " + dob),
+            $("<br>"),
+            $("<strong>").text("Course: " + course),
+            $("<br>"),
+            $("<strong>").text("Address: " + address)
+        );
+
+        let deleteBtn = $("<button>")
+            .text("Delete")
+            .addClass("delete");
+
+        item.append(details, deleteBtn);
+
+        $("#studentList").append(item.hide());
+
+        item.fadeIn(500);
+
+        showMessage("Student registered successfully!", "green");
+
+        $("#studentForm")[0].reset();
+
+    });
+
+
+    // Display Message
+    function showMessage(message, color) {
+        $("#message")
+            .css("color", color)
+            .text(message);
+    }
+
+
+    // Delete Student - Event Delegation
+    $("#studentList").on("click", ".delete", function() {
+
+        $(this).closest("li").fadeOut(500, function() {
+            $(this).remove();
+        });
+
+        showMessage("Student deleted successfully!", "green");
+
+    });
+
+
+    // Hide and Show Student Records
+    $("#toggle").click(function() {
+
+        $("#studentList").slideToggle(500);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

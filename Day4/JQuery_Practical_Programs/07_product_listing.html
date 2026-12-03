@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Dynamic Product Listing</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>body{font-family:Arial;padding:25px;background:#f6f8f9}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}.card{background:white;padding:14px;border-radius:10px;box-shadow:0 2px 8px #0001}.card img{width:100%;height:150px;object-fit:contain}.price{font-weight:bold;color:#087b60}button{padding:10px 16px;margin-bottom:18px}</style></head>
+<body><h1>Product Listing</h1><button id="loadProducts">Load Products</button><div id="status"></div><div class="products" id="products"></div>
+<script>
+$(function(){
+ $("#loadProducts").click(function(){
+   $("#status").text("Loading products...");
+   $("#products").empty();
+   $.ajax({
+     url:"https://dummyjson.com/products?limit=12",method:"GET",dataType:"json",
+     success:function(data){
+       $("#status").text("");
+       $.each(data.products,function(i,p){
+         let card=$("<div class='card'>");
+         card.append($("<img>").attr("src",p.thumbnail).attr("alt",p.title));
+         card.append($("<h3>").text(p.title));
+         card.append($("<p>").text(p.description.substring(0,85)+"..."));
+         card.append($("<p class='price'>").text("$"+p.price));
+         $("#products").append(card);
+       });
+     },
+     error:function(){$("#status").text("Could not load products. Check your internet connection.");}
+   });
+ });
+});
+</script></body></html>

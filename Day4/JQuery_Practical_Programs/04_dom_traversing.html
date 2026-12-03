@@ -1,0 +1,61 @@
+<!-- <!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>DOM Traversing</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>body{font-family:Arial;padding:35px}.group{padding:20px;border:2px solid #999;width:330px}li{padding:10px;cursor:pointer}.parent-highlight{background:#d8f3dc}.sibling-highlight{background:#ffe8a1}.selected{background:#bde0fe}</style></head>
+<body><h1>Highlight Parent and Siblings</h1><p>Click any list item.</p>
+<div class="group"><h3>Subjects</h3><ul id="subjects"><li>Java</li><li>Python</li><li>Web Technology</li><li>Database</li></ul></div>
+<script>
+$(function(){
+  $("#subjects li").click(function(){
+    $("#subjects").removeClass("parent-highlight");
+    $("#subjects li").removeClass("sibling-highlight selected");
+    $(this).addClass("selected");
+    $(this).parent().addClass("parent-highlight");
+    $(this).siblings().addClass("sibling-highlight");
+  });
+});
+</script></body></html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div id="student">
+        <h2>Student List</h2>
+
+        <ul>
+            <li>Rahul</li>
+            <li id="second">Priya</li>
+            <li>Amit</li>
+        </ul>
+    </div>
+
+    <button id="parent">Find Parent</button>
+    <button id="siblings">Find Siblings</button>
+    <button id="children">Find Children</button>
+
+    <script>
+        $(function() {
+
+            $("#parent").click(function() {
+                $("#second").parent().css("border", "2px solid red");
+            });
+
+            $("#siblings").click(function() {
+                $("#second").siblings().css("color", "blue");
+            });
+
+            $("#children").click(function() {
+                $("#student").children("h2").css("color", "green");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>To-Do List</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>body{font-family:Arial;max-width:600px;margin:50px auto;padding:15px;color:#cb1b1b}input{padding:10px;width:65%}button{padding:10px;cursor:pointer}li{padding:10px;background:#eef5f5;margin:8px 0;border-radius:6px}li button{float:right}</style>
+</head>
+<body><h1>My To-Do List</h1>
+<input id="taskInput" type="text" placeholder="Enter a task"><button id="addTask">Add</button>
+<ul id="taskList"></ul>
+<script>
+$(function(){
+  $("#addTask").click(function(){
+    let task=$("#taskInput").val().trim();
+    if(task===""){alert("Please enter a task.");return;}
+    let item=$("<li>").text(task+" ");
+    let del=$("<button>").text("Delete").click(function(){item.remove();});
+    item.append(del);$("#taskList").append(item);$("#taskInput").val("");
+  });
+  $("#taskInput").keypress(function(e){if(e.which===13)$("#addTask").click();});
+});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Employee Details AJAX</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>body{font-family:Arial;padding:30px}.card{padding:15px;margin:10px 0;background:#eef7f7;border-radius:8px}button{padding:10px 16px}</style></head>
+<body><h1>Employee Details</h1><button id="load">Load Employees</button><div id="output"></div>
+<script>
+$(function(){
+ $("#load").click(function(){
+   $("#output").html("Loading...");
+   $.ajax({
+     url:"https://dummyjson.com/users?limit=8",method:"GET",dataType:"json",
+     success:function(data){
+       $("#output").empty();
+       $.each(data.users,function(i,user){
+         $("#output").append(
+           $("<div class='card'>").html("<b>"+user.firstName+" "+user.lastName+
+           "</b><br>Email: "+user.email+"<br>Phone: "+user.phone+
+           "<br>Company: "+user.company.name)
+         );
+       });
+     },
+     error:function(){$("#output").text("Unable to load employee details. Please check your internet connection.");}
+   });
+ });
+});
+</script></body></html>
